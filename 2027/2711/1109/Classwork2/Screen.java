@@ -70,7 +70,7 @@ public class Screen extends JPanel implements KeyListener {
         } else if (code == KeyEvent.VK_D) {
             tryMove(player2, STEP, 0, FILE2);
         }
-        repaint();
+        repaint();f
     }
 
     @Override

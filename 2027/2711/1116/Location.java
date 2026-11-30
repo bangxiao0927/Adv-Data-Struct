@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 public class Location {
     private int x, y;
     
@@ -34,10 +35,32 @@ public class Location {
         rtrn[1] = y;
 
         return rtrn;
+=======
+public final class Location {
+    private final int row;
+    private final int column;
+
+    public Location(int row, int column) {
+        this.row = row;
+        this.column = column;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (!(other instanceof Location)) return false;
+      
+        Location location = (Location) other;
+      
+        return row == location.row && column == location.column;
+>>>>>>> 2fcadae (Implement Grid Map and Decision Tree functionality with GUI for school podcast recording spot prediction)
     }
 
     @Override
     public int hashCode() {
+<<<<<<< HEAD
         return x + (10 * y);
+=======
+        return row * 10 + column;
+>>>>>>> 2fcadae (Implement Grid Map and Decision Tree functionality with GUI for school podcast recording spot prediction)
     }
 }

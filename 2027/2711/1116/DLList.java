@@ -1,83 +1,90 @@
-public class DLList<E> {
-    private Node<E> head;
-    private Node<E> tail;
+import java.io.Serializable;
+
+// Doubly linked list. The head and tail nodes never hold data.
+// DLList is Serializable so the whole list can be saved to a file.
+public class DLList<E> implements Serializable {
+    private static final long serialVersionUID = 1L;
+    public Node<E> head, tail;
     private int size;
 
     public DLList() {
         head = new Node<E>(null);
         tail = new Node<E>(null);
-        size = 0;
         head.setNext(tail);
-        head.setPrev(null);
         tail.setPrev(head);
-        tail.setNext(null);
+        size = 0;
+    }
+
+    public void add(E obj) {
+        Node<E> newNode = new Node<E>(obj);
+        newNode.setPrev(tail.getPrev());
+        newNode.setNext(tail);
+        tail.getPrev().setNext(newNode);
+        tail.setPrev(newNode);
+        size++;
+    }
+
+    public void add(int i, E obj) {
+        if (size == 0 || i == size) {
+            add(obj);
+            return;
+        }
+        Node<E> newNode = new Node<E>(obj);
+        Node<E> current = getNode(i);
+        newNode.setPrev(current.getPrev());
+        newNode.setNext(current);
+        current.getPrev().setNext(newNode);
+        current.setPrev(newNode);
+        size++;
+    }
+
+    public E get(int i) {
+        return getNode(i).getObj();
     }
 
     public Node<E> getHead() {
         return head;
     }
 
-    public Node<E> getTail() {
-        return tail;
+    public Node<E> getNode(int i) {
+        int halfSize = (size + 1) / 2;
+        if (i == 0) {
+            return head.getNext();
+        }
+        if (i == size - 1) {
+            return tail.getPrev();
+        }
+        Node<E> current;
+        if (i < halfSize) {
+            current = head;
+            for (int j = 0; j <= i; j++) {
+                current = current.getNext();
+            }
+        } else {
+            current = tail;
+            for (int j = size; j > i; j--) {
+                current = current.getPrev();
+            }
+        }
+        return current;
     }
 
-    public boolean add(E element) {
-        Node<E> before = tail.prev();
-        Node<E> newNode = new Node<E>(element);
-        before.setNext(newNode);
-        newNode.setPrev(before);
-        newNode.setNext(tail);
-        tail.setPrev(newNode);
-        size++;
-        return true;
-    }
-
-    public E get(int index) {
-        return getNode(index).get();
-    }
-
-    public E remove(int index) {
-        Node<E> currentNode = getNode(index);
-        E result = currentNode.get();
-        Node<E> before = currentNode.prev();
-        Node<E> after = currentNode.next();
-        before.setNext(after);
-        after.setPrev(before);
+    public E remove(int i) {
+        Node<E> current = getNode(i);
+        E tempObj = current.getObj();
+        current.getPrev().setNext(current.getNext());
+        current.getNext().setPrev(current.getPrev());
+        current.setNext(null);
+        current.setPrev(null);
         size--;
-        return result;
-    }
-
-    public void clear() {
-        // The old nodes are simply left for the garbage collector.
-        head.setNext(tail);
-        tail.setPrev(head);
-        size = 0;
+        return tempObj;
     }
 
     public int size() {
         return size;
     }
 
-    private void checkIndex(int index) {
-        if (index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException("index " + index + ", size " + size);
-        }
-    }
-
-    private Node<E> getNode(int index) {
-        checkIndex(index);
-        Node<E> currentNode;
-        if (index <= (size / 2)) {
-            currentNode = head.next();
-            for (int i = 0; i < index; i++) {
-                currentNode = currentNode.next();
-            }
-        } else {
-            currentNode = tail.prev();
-            for (int i = size - 1; i > index; i--) {
-                currentNode = currentNode.prev();
-            }
-        }
-        return currentNode;
+    public void set(int i, E obj) {
+        getNode(i).setObj(obj);
     }
 }
