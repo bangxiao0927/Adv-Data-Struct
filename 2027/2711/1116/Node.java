@@ -13,6 +13,18 @@ public class Node<E> implements Serializable {
         prev = null;
     }
 
+    public Node<E> next() {
+        return next;
+    }
+
+    public Node<E> prev() {
+        return prev;
+    }
+
+    public E get() {
+        return obj;
+    }
+
     public Node<E> getNext() {
         return next;
     }
