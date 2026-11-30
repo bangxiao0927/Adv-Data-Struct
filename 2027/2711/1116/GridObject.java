@@ -5,11 +5,19 @@ public class GridObject {
     // fill: 0 is null, 1 is grass, 2 is dirt, 3 is sand, 4 is water
     // acc(essory): 0 is null, 1 is tree, 2 is boulder
     private int fill, acc;
+
+    private Color[] fills;
     
     private static final WIDTH = 20;
     private static final HEIGHT = 20;
 
     public GridObject() {
+        fills = new Color[4];
+        fills[0] = Color.WHITE;
+        fills[1] = Color.GREEN;
+        fills[2] = Color.BROWN;
+        fills[3] = Color.YELLOW;
+        
         fill = 0;
         acc = 0;
     }
