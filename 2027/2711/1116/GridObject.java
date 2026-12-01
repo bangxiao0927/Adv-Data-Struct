@@ -63,7 +63,7 @@ public class GridObject {
         g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
         if (fill != 0) {
             if (acc == 1) {
-                g.setColor(Color.BROWN);
+                g.setColor(new Color(139, 69, 19));
                 g.drawRect(x + (2 * TILE_SIZE / 5), y + (2 * TILE_SIZE / 5), TILE_SIZE / 5, 3 * TILE_SIZE / 5);
                 g.setColor(Color.GREEN);
                 g.drawOval(x, y + (3 * TILE_SIZE / 10), 2 * TILE_SIZE / 5, 2 * TILE_SIZE / 5);
