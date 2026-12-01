@@ -60,19 +60,19 @@ public class GridObject {
 
     public void drawMe(Graphics g, int x, int y) {
         g.setColor(fills[fill]);
-        g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
+        g.fillRect(x, y, TILE_SIZE, TILE_SIZE);
         if (fill != 0) {
             if (acc == 1) {
                 g.setColor(new Color(139, 69, 19));
-                g.drawRect(x + (2 * TILE_SIZE / 5), y + (2 * TILE_SIZE / 5), TILE_SIZE / 5, 3 * TILE_SIZE / 5);
+                g.fillRect(x + (2 * TILE_SIZE / 5), y + (2 * TILE_SIZE / 5), TILE_SIZE / 5, 3 * TILE_SIZE / 5);
                 g.setColor(Color.GREEN);
-                g.drawOval(x, y + (3 * TILE_SIZE / 10), 2 * TILE_SIZE / 5, 2 * TILE_SIZE / 5);
-                g.drawOval(x + (TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
-                g.drawOval(x + (3 * TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
+                g.fillOval(x, y + (3 * TILE_SIZE / 10), 2 * TILE_SIZE / 5, 2 * TILE_SIZE / 5);
+                g.fillOval(x + (TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
+                g.fillOval(x + (3 * TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
             } else if (acc == 2) {
                 g.setColor(Color.GRAY);
-                g.drawOval(x + (TILE_SIZE / 4), y + (TILE_SIZE / 4), TILE_SIZE / 2, TILE_SIZE / 2);
-                g.drawOval(x + (3 * TILE_SIZE / 4), y + (TILE_SIZE / 4), (3 * TILE_SIZE / 20), (3 * TILE_SIZE / 20));
+                g.fillOval(x + (TILE_SIZE / 4), y + (TILE_SIZE / 4), TILE_SIZE / 2, TILE_SIZE / 2);
+                g.fillOval(x + (3 * TILE_SIZE / 4), y + (TILE_SIZE / 4), (3 * TILE_SIZE / 20), (3 * TILE_SIZE / 20));
             }
         }
     }
