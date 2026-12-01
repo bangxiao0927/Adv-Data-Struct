@@ -37,7 +37,7 @@ public class GridObject {
     }
 
     private void makeFills() {
-        fills = new Color[4];
+        fills = new Color[5];
         fills[0] = Color.WHITE;
         fills[1] = new Color(0, 128, 0);
         fills[2] = new Color(139, 69, 19);
