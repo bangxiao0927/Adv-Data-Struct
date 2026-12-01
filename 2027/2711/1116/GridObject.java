@@ -9,8 +9,8 @@ public class GridObject {
     private Color[] fills;
 
     // have width and height both be multiples of 20
-    private static final WIDTH = 20;
-    private static final HEIGHT = 20;
+    private static final int WIDTH = 20;
+    private static final int HEIGHT = 20;
 
     public GridObject() {
         fill = 0;

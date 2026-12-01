@@ -3,7 +3,6 @@ import java.io.Serializable;
 // One link in the list. It holds a task and points to the nodes before and after it.
 // Node is Serializable so the whole list can be saved to a file.
 public class Node<E> implements Serializable {
-    private static final long serialVersionUID = 1L;
     private E obj;
     private Node<E> next, prev;
 
