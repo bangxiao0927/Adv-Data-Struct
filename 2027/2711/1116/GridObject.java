@@ -9,7 +9,7 @@ public class GridObject {
     private Color[] fills;
 
     // have tile size be multiples of 20
-    private static final int TILE_SIZE = 20;
+    public static final int TILE_SIZE = 20;
 
     public GridObject() {
         fill = 0;
