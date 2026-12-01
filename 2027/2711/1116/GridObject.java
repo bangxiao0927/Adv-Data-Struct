@@ -8,9 +8,8 @@ public class GridObject {
 
     private Color[] fills;
 
-    // have width and height both be multiples of 20
-    private static final int WIDTH = 20;
-    private static final int HEIGHT = 20;
+    // have tile size be multiples of 20
+    private static final int TILE_SIZE = 20;
 
     public GridObject() {
         fill = 0;
@@ -41,7 +40,7 @@ public class GridObject {
         fills = new Color[4];
         fills[0] = Color.WHITE;
         fills[1] = new Color(0, 128, 0);
-        fills[2] = Color.BROWN;
+        fills[2] = new Color(139, 69, 19);
         fills[3] = Color.YELLOW;
         fills[4] = Color.BLUE;
     }
@@ -61,19 +60,19 @@ public class GridObject {
 
     public void drawMe(Graphics g, int x, int y) {
         g.setColor(fills[fill]);
-        g.drawRect(x, y, WIDTH, HEIGHT);
+        g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
         if (fill != 0) {
             if (acc == 1) {
                 g.setColor(Color.BROWN);
-                g.drawRect(x + (2 * WIDTH / 5), y + (2 * HEIGHT / 5), WIDTH / 5, 3 * HEIGHT / 5);
+                g.drawRect(x + (2 * TILE_SIZE / 5), y + (2 * TILE_SIZE / 5), TILE_SIZE / 5, 3 * TILE_SIZE / 5);
                 g.setColor(Color.GREEN);
-                g.drawOval(x, y + (3 * HEIGHT / 10), 2 * WIDTH / 5, 2 * HEIGHT / 5);
-                g.drawOval(x + (WIDTH / 5), y + (3 * HEIGHT / 10), WIDTH / 5, WIDTH / 5);
-                g.drawOval(x + (3 * WIDTH / 5), y + (3 * HEIGHT / 10), WIDTH / 5, WIDTH / 5);
+                g.drawOval(x, y + (3 * TILE_SIZE / 10), 2 * TILE_SIZE / 5, 2 * TILE_SIZE / 5);
+                g.drawOval(x + (TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
+                g.drawOval(x + (3 * TILE_SIZE / 5), y + (3 * TILE_SIZE / 10), TILE_SIZE / 5, TILE_SIZE / 5);
             } else if (acc == 2) {
                 g.setColor(Color.GRAY);
-                g.drawOval(x + (WIDTH / 4), y + (HEIGHT / 4), WIDTH / 2, HEIGHT / 2);
-                g.drawOval(x + (3 * WIDTH / 4), y + (HEIGHT / 4), (3 * WIDTH / 20), (3 * HEIGHT / 20));
+                g.drawOval(x + (TILE_SIZE / 4), y + (TILE_SIZE / 4), TILE_SIZE / 2, TILE_SIZE / 2);
+                g.drawOval(x + (3 * TILE_SIZE / 4), y + (TILE_SIZE / 4), (3 * TILE_SIZE / 20), (3 * TILE_SIZE / 20));
             }
         }
     }
